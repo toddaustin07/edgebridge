@@ -4,6 +4,10 @@ The forwarding bridge server (subsequently referred to as 'server') is designed 
 
 The server itself is simply a Python script that can be run on any 'always on' Windows/Linux/Mac/Raspberry Pi computer.  The server is provided as a 3.7x Python source script, a Windows executable program file, or a Raspberry Pi OS executable program file (32 bit and 64 bit).  It can read an optional configuration file created by the user (see below).
 
+#### 12/13/26 Update
+
+Due to the SmartThings changes regarding API access tokens, be aware that a daily PAT would have to be generated to continue using the SmartThings API transaction feature of this app.  As this is not really practical, this functionality of edgebridge should be considered deprecated.
+
 #### 5/20/26 Update
 
 An analogous app is now available that can run on **Andriod** devices, which may offer a simpler path then maintaining another always-on computer.  Please see [this page](https://aeb.dothesmartthings.com/) for more information.
@@ -24,6 +28,8 @@ The server includes these capabilities:
 A limitation of Edge drivers is that the hub platform allows them to communicate to only **local** IP addresses.  This excludes any internet requests or other external RESTful API calls, for example.  With this solution, an Edge driver can send a request to the server to be forwarded outside the LAN, which the server will do and return the response back to the requesting Edge driver.  (My Web Requestor https://github.com/toddaustin07/webrequestor devices can also be used to initiate these requests)
 
 ##### SmartThings API calls
+
+**** Deprecated ****
 An additional feature of the server is that it recognizes requests being forwarded to the **SmartThings RESTful API**, and using the Bearer Token configured by the user, can forward those requests and return the response, allowing Edge drivers access to any SmartThings API endpoint.  For example, this can allow a driver to get the device status of ANY SmartThings device, and use it in its logic - allowing it to perform SmartApp-like functions.  My [Online Status Monitor driver](https://github.com/toddaustin07/onlinestatusmon) uses this capability, for example.
 
 #### 2. Forward messages from LAN-based devices or applications TO a specific Edge driver
